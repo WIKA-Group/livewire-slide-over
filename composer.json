@@ -15,14 +15,14 @@
         }
     ],
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "livewire/livewire": "^3.4 | ^4.0",
-        "spatie/laravel-package-tools": "^1.92"
+        "spatie/laravel-package-tools": "^1.9"
     },
     "require-dev": {
-        "orchestra/testbench": "^9.16",
+        "orchestra/testbench": "^11.3",
         "laravel/pint": "^1.27",
-        "phpunit/phpunit": "^10.5"
+        "phpunit/phpunit": "^13.4"
     },
     "autoload": {
         "psr-4": {
