@@ -1,18 +1,18 @@
 name: PHPUnit
 
 on:
-  push: 
+  push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
 
-jobs: 
-  test: 
+jobs:
+  test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: 
-        php-versions: [ '8.2' ]
+      matrix:
+        php-versions: [ '8.3' ]
         phpunit-versions: [ 'latest' ]
 
     name: PHP ${{ matrix.php-versions }}
@@ -20,15 +20,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v2
-      
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
-        with: 
+        with:
           php-version: ${{ matrix.php-versions }}
           extensions: mbstring, ctype, fileinfo, openssl, PDO, bcmath, json, tokenizer, xml
           tools: phpunit:${{ matrix.phpunit-versions }}
           coverage: none
-      
+
       - name: Install dependencies
         if: steps.composer-cache.outputs.cache-hit != 'true'
         run: |
